@@ -1,0 +1,23 @@
+[project]
+name = "hexlet-llm-dev"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "google-adk>=2.4.0",
+    "google-cloud-aiplatform[adk,agent-engines]>=1.148.1",
+    "google-cloud-discoveryengine>=0.20.1",
+    "google-cloud-secret-manager>=2.29.0",
+    "google-genai>=2.11.0",
+    "python-dotenv>=1.2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.15.21",
+]
+
+[tool.ruff]
+line-length = 80
