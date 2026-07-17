@@ -1,0 +1,11 @@
+#,Ticket text,Expected intent
+1,"I was charged twice for my Pro subscription this month, can you refund one?",billing
+2,"Every time I try to attach a file to a task, the page just freezes.",technical_issue
+3,"I can't log in — it says my password is wrong but I'm 100% sure it's correct.",account_access
+4,"Would be great if you added dark mode to the calendar view.",feature_request
+5,"How do I assign a task to multiple people at once?",how_to
+6,"Please cancel my subscription, I don't need it anymore.",cancellation
+7,"This is the third time your app has lost my data. I'm really frustrated.",complaint
+8,"My invite link for a teammate isn't working, it says 'expired'.",technical_issue
+9,"I upgraded to the annual plan but I'm still being billed monthly — why?",billing
+10,"Is there a way to export my project as a PDF report?",how_to
