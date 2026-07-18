@@ -5,11 +5,14 @@ services:
     volumes:
       - .:/repo:ro
       - workflow_api_venv:/venv
+      # ADC from host (`make gc-auth`) for Discovery Engine
+      - ${HOME}/.config/gcloud/application_default_credentials.json:/adc/application_default_credentials.json:ro
     env_file:
       - .env
     environment:
       UV_PROJECT_ENVIRONMENT: /venv
       UV_LINK_MODE: copy
+      GOOGLE_APPLICATION_CREDENTIALS: /adc/application_default_credentials.json
     command:
       - uv
       - run

@@ -4,7 +4,7 @@ format:
 	uv run ruff format .
 
 up:
-	docker compose up --remove-orphans
+	docker compose up
 
 gc-auth:
 	gcloud auth application-default login \

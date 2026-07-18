@@ -1,5 +1,9 @@
-from fastapi import FastAPI
+"""HTTP API for the workflow lab."""
+
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+
+import chat as chat_service
 
 app = FastAPI()
 
@@ -10,5 +14,7 @@ class ChatRequest(BaseModel):
 
 @app.post("/chat")
 def chat(req: ChatRequest):
-    # TODO: search Vertex AI Search data store (custom embeddings) → LLM answer
-    return {"reply": f"echo: {req.message}"}
+    message = req.message.strip()
+    if not message:
+        raise HTTPException(status_code=400, detail="message is empty")
+    return chat_service.answer(message)

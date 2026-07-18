@@ -4,28 +4,24 @@ Workflow / n8n pipeline experiments (fixtures + compose stack).
 
 ## Run infra
 
-From the repo root:
-
 ```bash
 make up
-# or: podman/docker compose up
 ```
 
 - n8n: http://localhost:5678
 - workflow-api: http://localhost:28000
 
-### Chat (n8n → API)
+### Chat
 
-HTTP Request node:
+n8n → `POST http://workflow-api:8000/chat` body `{"message":"..."}`
 
-- URL: `http://workflow-api:8000/chat`
-- Method: `POST`
-- Body: `{ "message": "..." }`
+Needs ADC (`make gc-auth`) + `.env` (`GEMINI_API_KEY`, `GCP_*`).
 
-### Embed (script, offline)
-
-Custom Gemini embeddings → import into the Vertex AI Search data store:
+### Embed
 
 ```bash
 uv run python labs/workflow_pipeline/embedding.py
+uv run python labs/workflow_pipeline/embedding.py --from-cache
 ```
+
+GCS `.md` → Gemini embeddings → Vertex AI Search data store (ADC required).
