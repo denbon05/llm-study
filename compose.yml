@@ -1,0 +1,55 @@
+services:
+  workflow-api:
+    image: ghcr.io/astral-sh/uv:python3.14-alpine
+    working_dir: /repo/labs/workflow_pipeline
+    volumes:
+      - .:/repo:ro
+      - workflow_api_venv:/venv
+    env_file:
+      - .env
+    environment:
+      UV_PROJECT_ENVIRONMENT: /venv
+      UV_LINK_MODE: copy
+    command:
+      - uv
+      - run
+      - --project
+      - /repo
+      - --frozen
+      - --no-dev
+      - uvicorn
+      - server:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
+    ports:
+      - "28000:8000"
+    networks:
+      - llm-study
+
+  n8n:
+    image: docker.io/n8nio/n8n:latest
+    depends_on:
+      - workflow-api
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+    networks:
+      - llm-study
+
+volumes:
+  n8n_data:
+  workflow_api_venv:
+
+networks:
+  llm-study:
+    name: hexlet-llm-study-workflow
+    driver: bridge

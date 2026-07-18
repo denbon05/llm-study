@@ -1,25 +1,30 @@
 # LLM dev playground
 
+Sandbox for LLM experiments and learning. Each experiment lives under `labs/`.
+
+## Prerequisites
+
+- [uv](https://docs.astral.sh/uv/) — Python deps and scripts
+- [Podman](https://podman.io/) + `podman-compose` — only if to use `make up` / Compose labs
+
+```bash
+brew install uv podman podman-compose
+```
+
 ## Setup
 
-1. **Environment Variables (`.env`)**
-
-```env
-GEMINI_API_KEY=gemini-api-key
-GH_TOKEN=your-github-personal-access-token
-GOOGLE_CLOUD_PROJECT=project-id
-```
-
-2. **Google Cloud Auth** *(only needed for GCP services like Discovery Engine)*:
-```bash
-make gc-auth
-```
-
-3. **Install dependencies**
 ```bash
 uv sync
 ```
 
-## `gcp_agent_tools/`
+Shared tooling at the repo root (`Makefile`, `compose.yml`, etc.) is optional — use only when a lab needs it.
 
-Contains various AI agent scripts and experimental tools.
+## Labs
+
+| Lab | Description |
+|-----|-------------|
+| [`gcp_agent_tools`](labs/gcp_agent_tools/) | AI agent scripts and GCP experimental tools |
+| [`help_desk_prep`](labs/help_desk_prep/) | Compare Gemini models as an intent detector |
+| [`workflow_pipeline`](labs/workflow_pipeline/) | Workflow / n8n pipeline experiments |
+
+Each lab has its own README (and `.env.example` when it needs secrets). Put secrets in a root `.env` or a lab-local `.env`.

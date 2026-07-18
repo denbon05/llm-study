@@ -11,7 +11,7 @@ Price is NOT computed here (free tier has no reliable per-call bill).
 Use printed token counts + Google's public pricing page to compare cost manually.
 
 Run:
-    uv run python help_desk_prep/compare_intent_models.py
+    uv run python labs/help_desk_prep/compare_intent_models.py
 """
 
 from __future__ import annotations
@@ -426,7 +426,7 @@ def main() -> None:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise SystemExit(
-            "Missing GEMINI_API_KEY. Add it to your .env file (see README.md)."
+            "Missing GEMINI_API_KEY. Add it to .env (see labs/help_desk_prep/README.md)."
         )
 
     # Simulate help desk system with simple samples

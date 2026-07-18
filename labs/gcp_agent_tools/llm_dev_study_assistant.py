@@ -5,7 +5,7 @@ from google.cloud import discoveryengine_v1 as discoveryengine
 
 load_dotenv()
 
-PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "llm-dev-502208")
+PROJECT_ID = os.environ.get("GCP_PROJECT_ID", "llm-dev-502208")
 DATA_STORE_ID = os.environ.get(
     "GOOGLE_CLOUD_DATA_STORE", "cloud-storage_1783858932693"
 )

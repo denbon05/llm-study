@@ -10,7 +10,12 @@ wheels/
 # Virtual environments
 .venv
 .env
-yandex/
 
 # Cursor
 .cursor/
+
+# Materials
+.study_data/
+
+
+.DS_Store
