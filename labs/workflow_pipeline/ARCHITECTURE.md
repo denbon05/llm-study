@@ -6,31 +6,31 @@ RAG lab: index Hexlet help articles into Vertex AI Search, then answer questions
 
 ```mermaid
 flowchart TB
-    subgraph offline["Offline indexing (embedding.py)"]
-        GCS["GCS bucket\nHexlet help .md files"]
-        GEMINI_EMB["Gemini API\ngemini-embedding-001\n768-d vectors"]
-        CACHE["Local cache\n.embeddings_cache.jsonl"]
-        VAS["Vertex AI Search\nstructured data store\n+ embedding_vector schema"]
+    subgraph offline["Offline indexing - embedding.py"]
+        GCS["GCS bucket<br/>Hexlet help .md files"]
+        GEMINI_EMB["Gemini API<br/>gemini-embedding-001<br/>768-d vectors"]
+        CACHE["Local cache<br/>.embeddings_cache.jsonl"]
+        VAS["Vertex AI Search<br/>structured data store<br/>+ embedding_vector schema"]
 
         GCS -->|"load markdown + frontmatter"| EMB_SCRIPT["embedding.py"]
-        EMB_SCRIPT -->|"embed docs (RETRIEVAL_DOCUMENT)"| GEMINI_EMB
+        EMB_SCRIPT -->|"embed docs RETRIEVAL_DOCUMENT"| GEMINI_EMB
         GEMINI_EMB --> EMB_SCRIPT
-        EMB_SCRIPT -->|"save (--from-cache skips GCS+embed)"| CACHE
+        EMB_SCRIPT -->|"save --from-cache skips GCS+embed"| CACHE
         EMB_SCRIPT -->|"create store / update schema / import"| VAS
     end
 
-    subgraph online["Online chat (server.py + chat.py)"]
-        N8N["n8n workflow\n:5678"]
-        API["workflow-api\nFastAPI :8000"]
-        CHAT["chat.py\nRAG pipeline"]
-        GEMINI_CHAT["Gemini API\nchat model"]
-        GEMINI_Q["Gemini API\nquery embedding"]
+    subgraph online["Online chat - server.py + chat.py"]
+        N8N["n8n workflow<br/>:5678"]
+        API["workflow-api<br/>FastAPI :8000"]
+        CHAT["chat.py<br/>RAG pipeline"]
+        GEMINI_CHAT["Gemini API<br/>chat model"]
+        GEMINI_Q["Gemini API<br/>query embedding"]
 
-        N8N -->|"POST /chat\n{\"message\": \"...\"}"| API
+        N8N -->|"POST /chat"| API
         API --> CHAT
-        CHAT -->|"embed question (RETRIEVAL_QUERY)"| GEMINI_Q
+        CHAT -->|"embed question RETRIEVAL_QUERY"| GEMINI_Q
         CHAT -->|"vector + keyword search"| VAS
-        VAS -->|"top hits (title, text, url)"| CHAT
+        VAS -->|"top hits title, text, url"| CHAT
         CHAT -->|"grounded prompt"| GEMINI_CHAT
         GEMINI_CHAT --> CHAT
         CHAT --> API
@@ -46,33 +46,33 @@ flowchart TB
 sequenceDiagram
     actor User
     participant n8n
-    participant API as workflow-api<br/>server.py
+    participant API as workflow-api / server.py
     participant Chat as chat.py
     participant Gemini as Gemini API
     participant Search as Vertex AI Search
 
     User->>n8n: question
-    n8n->>API: POST /chat {"message": "..."}
-    API->>Chat: answer(message)
+    n8n->>API: POST /chat with message body
+    API->>Chat: answer message
 
-    Chat->>Gemini: embed_content (RETRIEVAL_QUERY)
+    Chat->>Gemini: embed_content RETRIEVAL_QUERY
     Gemini-->>Chat: 768-d query vector
 
-    Chat->>Search: search with embedding_vector<br/>+ hybrid ranking
+    Chat->>Search: hybrid search embedding_vector
     alt custom embedding search fails
         Chat->>Search: fallback text search
     end
     Search-->>Chat: document IDs
 
     loop each hit
-        Chat->>Search: get_document (full text)
+        Chat->>Search: get_document full text
         Search-->>Chat: title, text, url
     end
 
-    Chat->>Gemini: generate_content (context + question)
+    Chat->>Gemini: generate_content context + question
     Gemini-->>Chat: grounded reply
 
-    Chat-->>API: {reply, sources}
+    Chat-->>API: reply and sources
     API-->>n8n: JSON response
     n8n-->>User: answer + citations
 ```
@@ -82,7 +82,7 @@ sequenceDiagram
 ```mermaid
 flowchart LR
     GEMINI_KEY["GEMINI_API_KEY"] -->|"embeddings + chat"| Gemini["Gemini API"]
-    ADC["ADC\nmake gc-auth"] -->|"GCS read, Discovery Engine"| GCP["Google Cloud"]
+    ADC["ADC<br/>make gc-auth"] -->|"GCS read, Discovery Engine"| GCP["Google Cloud"]
 ```
 
 | Credential | Used for |
@@ -100,15 +100,7 @@ flowchart LR
 | `constants.py` | Shared model names, embedding dims, field names, paths |
 | `compose.yml` | Runs `workflow-api` + n8n on Docker network |
 
-## Local run
+## ADRs
 
-```bash
-make up                    # n8n + workflow-api
-make gc-auth               # ADC for GCP APIs
-uv run python labs/workflow_pipeline/embedding.py
-uv run python labs/workflow_pipeline/embedding.py --from-cache
-```
-
-- n8n: http://localhost:5678
-- workflow-api: http://localhost:28000
-- n8n calls: `POST http://workflow-api:8000/chat` with body `{"message":"..."}`
+- **Own-side embeddings:** Hexlet help is prod-like `.md` (+ frontmatter). Vertex UI ingest is limited/quirky for Markdown, so we parse + embed in `embedding.py` and import structured docs instead of “connect bucket in console.”
+- **Hybrid ranking:** Vertex mixes text `relevance_score` + vector `dotProduct` in one search call. An SLM re-ranker was considered but skipped — hybrid fits Vertex and works well enough here.

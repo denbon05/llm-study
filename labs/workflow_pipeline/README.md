@@ -2,10 +2,13 @@
 
 Workflow / n8n pipeline experiments (fixtures + compose stack).
 
-## Run infra
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for the RAG flow, auth, and component map.
+
+## Run (from repo root)
 
 ```bash
-make up
+make up                    # n8n + workflow-api
+make gc-auth               # ADC for GCP APIs
 ```
 
 - n8n: http://localhost:5678
@@ -15,13 +18,13 @@ make up
 
 n8n → `POST http://workflow-api:8000/chat` body `{"message":"..."}`
 
-Needs ADC (`make gc-auth`) + `.env` (`GEMINI_API_KEY`, `GCP_*`).
+Needs ADC + `.env` (`GEMINI_API_KEY`, `GCP_*`).
 
-### Embed
+### Embed / index
 
 ```bash
 uv run python labs/workflow_pipeline/embedding.py
 uv run python labs/workflow_pipeline/embedding.py --from-cache
 ```
 
-GCS `.md` → Gemini embeddings → Vertex AI Search data store (ADC required).
+GCS `.md` → Gemini embeddings → import into Vertex AI Search (ADC required).
