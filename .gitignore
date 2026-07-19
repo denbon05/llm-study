@@ -11,13 +11,10 @@ wheels/
 .venv
 .env
 
-# Cursor
-.cursor/
-
 # Materials
 .study_data/
 
-
+# Artifacts
 .DS_Store
 
 # Local embedding cache (vectors)
