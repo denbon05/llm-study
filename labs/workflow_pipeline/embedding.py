@@ -16,7 +16,9 @@ import logging
 import os
 import re
 import sys
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import google.auth
 from dotenv import load_dotenv
@@ -28,6 +30,7 @@ from google.cloud import storage
 from google.genai import types
 
 import constants
+import kb_document as kb
 
 logger = logging.getLogger(__name__)
 if not logging.getLogger().handlers:
@@ -154,19 +157,19 @@ def load_markdown_docs_from_gcs(
                 )
 
         docs.append(
-            {
-                "id": _doc_id_from_object_name(name),
-                "title": meta.get("title") or Path(name).stem,
-                "url": meta.get("source_url", ""),
-                "category": meta.get("category", ""),
-                "text": body,
-                "source_path": name,
-                "gcs_uri": f"gs://{bucket_name}/{name}",
-            }
+            kb.make_doc(
+                id=_doc_id_from_object_name(name),
+                title=meta.get("title") or Path(name).stem,
+                url=meta.get("source_url", ""),
+                category=meta.get("category", ""),
+                text=body,
+                source_path=name,
+                gcs_uri=f"gs://{bucket_name}/{name}",
+            )
         )
 
     # Stable order for logs/cache diffs; search import does not require it.
-    docs.sort(key=lambda d: d["source_path"])
+    docs.sort(key=lambda d: d[kb.SOURCE_PATH])
     logger.info("Loaded %d markdown docs from gs://%s/", len(docs), bucket_name)
     return docs
 
@@ -182,22 +185,23 @@ def embed_docs(docs: list[dict], api_key: str) -> list[dict]:
     client = genai.Client(api_key=api_key)
     embedded: list[dict] = []
     for i, doc in enumerate(docs, start=1):
-        logger.info("[%d/%d] embed %s", i, len(docs), doc["source_path"])
+        logger.info("[%d/%d] embed %s", i, len(docs), doc[kb.SOURCE_PATH])
         response = client.models.embed_content(
             model=constants.EMBED_MODEL,
-            contents=doc["text"],
+            contents=doc[kb.TEXT],
             config=types.EmbedContentConfig(
                 task_type="RETRIEVAL_DOCUMENT",
                 output_dimensionality=constants.EMBED_DIMS,
-                title=doc["title"],
+                title=doc[kb.TITLE],
             ),
         )
         values = list(response.embeddings[0].values)
         if len(values) != constants.EMBED_DIMS:
             raise RuntimeError(
-                f"Expected {constants.EMBED_DIMS} dims, got {len(values)} for {doc['id']}"
+                f"Expected {constants.EMBED_DIMS} dims, got {len(values)} "
+                f"for {doc[kb.ID]}"
             )
-        embedded.append({**doc, constants.EMBED_FIELD: values})
+        embedded.append({**doc, kb.EMBEDDING_VECTOR: values})
     logger.info("Finished embedding %d docs", len(embedded))
     return embedded
 
@@ -322,23 +326,14 @@ def import_documents(
     )
     documents = [
         discoveryengine.Document(
-            id=doc["id"],
-            json_data=json.dumps(
-                {
-                    "title": doc["title"],
-                    "url": doc["url"],
-                    "category": doc["category"],
-                    "text": doc["text"],
-                    "source_path": doc["source_path"],
-                    "gcs_uri": doc.get("gcs_uri", ""),
-                    constants.EMBED_FIELD: doc[constants.EMBED_FIELD],
-                },
-                ensure_ascii=False,
-            ),
+            id=doc[kb.ID],
+            json_data=json.dumps(kb.import_json(doc), ensure_ascii=False),
         )
         for doc in docs
     ]
-    logger.info("Importing %d documents into %s…", len(documents), data_store_id)
+    logger.info(
+        "Importing %d documents into %s…", len(documents), data_store_id
+    )
     try:
         operation = client.import_documents(
             request=discoveryengine.ImportDocumentsRequest(
@@ -370,20 +365,7 @@ def update_embedding_schema(project_id: str, data_store_id: str) -> bool:
     json_schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
-        "properties": {
-            "title": {"type": "string", "keyPropertyMapping": "title"},
-            "url": {"type": "string"},
-            "category": {"type": "string"},
-            "text": {"type": "string"},
-            "source_path": {"type": "string"},
-            "gcs_uri": {"type": "string"},
-            constants.EMBED_FIELD: {
-                "type": "array",
-                "keyPropertyMapping": "embedding_vector",
-                "dimension": constants.EMBED_DIMS,
-                "items": {"type": "number"},
-            },
-        },
+        "properties": kb.schema_properties(),
     }
     logger.info("Updating data store schema for custom embeddings…")
     try:
@@ -402,7 +384,7 @@ def update_embedding_schema(project_id: str, data_store_id: str) -> bool:
         return False
     logger.info(
         "Schema updated. Field `%s` mapped as embedding_vector (%d dims)",
-        constants.EMBED_FIELD,
+        kb.EMBEDDING_VECTOR,
         constants.EMBED_DIMS,
     )
     return True
@@ -427,6 +409,58 @@ def prepare_store_and_import(
     logger.info("Store prepare + import complete")
 
 
+def index_kb(
+    *,
+    from_cache: bool,
+    project_id: str,
+    data_store_id: str,
+    api_key: str | None = None,
+    bucket: str | None = None,
+    require_adc: Callable[[], None] | None = None,
+    load_cached: Callable[[], list[dict]] | None = None,
+    load_docs: Callable[[str, str], list[dict]] | None = None,
+    embed: Callable[[list[dict], str], list[dict]] | None = None,
+    save: Callable[[list[dict]], None] | None = None,
+    prepare_and_import: (Callable[[str, str, list[dict]], None] | None) = None,
+) -> list[dict[str, Any]]:
+    """Run the full offline indexing pipeline into Vertex AI Search.
+
+    Owns from-cache vs GCS+embed+cache, then store prepare/import.
+    Optional callables are seams for tests; production uses module defaults.
+    """
+    require_adc_fn = require_adc or _require_adc
+    load_cached_fn = load_cached or load_cache
+    load_docs_fn = load_docs or load_markdown_docs_from_gcs
+    embed_fn = embed or embed_docs
+    save_fn = save or save_cache
+    prepare_fn = prepare_and_import or prepare_store_and_import
+
+    logger.info(
+        "Indexing pipeline started (from_cache=%s, data_store=%s)",
+        from_cache,
+        data_store_id,
+    )
+
+    if from_cache:
+        embedded = load_cached_fn()
+    else:
+        if not api_key:
+            raise SystemExit("Missing required env var: GEMINI_API_KEY")
+        if not bucket:
+            raise SystemExit("Missing required env var: GCS_KB_BUCKET")
+        require_adc_fn()
+        docs = load_docs_fn(project_id, bucket)
+        if not docs:
+            raise SystemExit(f"No .md objects in gs://{bucket}/")
+        embedded = embed_fn(docs, api_key)
+        save_fn(embedded)
+
+    require_adc_fn()
+    prepare_fn(project_id, data_store_id, embedded)
+    logger.info("Done. Docs+vectors imported; /chat can query the data store.")
+    return embedded
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -439,27 +473,16 @@ def main(argv: list[str] | None = None) -> None:
     load_dotenv(constants.REPO_ROOT / ".env")
     project_id = _require_env("GCP_PROJECT_ID")
     data_store_id = _require_env("GCP_DATA_STORE_ID")
-    logger.info(
-        "Indexing pipeline started (from_cache=%s, data_store=%s)",
-        args.from_cache,
-        data_store_id,
+
+    api_key = None if args.from_cache else _require_env("GEMINI_API_KEY")
+    bucket = None if args.from_cache else _require_env("GCS_KB_BUCKET")
+    index_kb(
+        from_cache=args.from_cache,
+        project_id=project_id,
+        data_store_id=data_store_id,
+        api_key=api_key,
+        bucket=bucket,
     )
-
-    if args.from_cache:
-        embedded = load_cache()
-    else:
-        api_key = _require_env("GEMINI_API_KEY")
-        bucket = _require_env("GCS_KB_BUCKET")
-        _require_adc()
-        docs = load_markdown_docs_from_gcs(project_id, bucket)
-        if not docs:
-            raise SystemExit(f"No .md objects in gs://{bucket}/")
-        embedded = embed_docs(docs, api_key)
-        save_cache(embedded)
-
-    _require_adc()
-    prepare_store_and_import(project_id, data_store_id, embedded)
-    logger.info("Done. Docs+vectors imported; /chat can query the data store.")
 
 
 if __name__ == "__main__":

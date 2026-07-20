@@ -94,7 +94,8 @@ flowchart LR
 
 | File | Role |
 |---|---|
-| `embedding.py` | Offline job: GCS → Gemini embeddings → Vertex AI Search data store |
+| `embedding.py` | Offline job via `index_kb`: GCS → Gemini embeddings → Vertex AI Search |
+| `kb_document.py` | Shared KB doc field names + projections (index import / chat hits) |
 | `chat.py` | RAG logic: embed query → search KB → grounded Gemini answer |
 | `server.py` | FastAPI wrapper: `POST /chat` |
 | `constants.py` | Shared model names, embedding dims, field names, paths |

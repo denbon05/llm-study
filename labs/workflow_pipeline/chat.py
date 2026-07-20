@@ -14,6 +14,7 @@ from google.cloud import discoveryengine_v1alpha as discoveryengine
 from google.genai import types
 
 import constants
+import kb_document as kb
 
 load_dotenv()
 
@@ -82,7 +83,7 @@ def _fetch_document(
         document=doc_id,
     )
     doc = client.get_document(name=name)
-    data: dict[str, Any] = {"id": doc.id}
+    data: dict[str, Any] = {kb.ID: doc.id}
     if doc.struct_data:
         data.update(dict(doc.struct_data))
     if doc.json_data:
@@ -171,18 +172,11 @@ def search_kb(
     for doc_id in doc_ids:
         # Search results are thin; fetch the full stored document fields.
         fields = _fetch_document(project_id, data_store_id, doc_id)
-        hits.append(
-            {
-                "id": doc_id,
-                "title": fields.get("title") or doc_id,
-                "text": fields.get("text") or "",
-                "url": fields.get("url") or "",
-            }
-        )
+        hits.append(kb.hit_from_stored(doc_id, fields))
     logger.info(
         "Built %d hit(s) for LLM context: %s",
         len(hits),
-        [h["title"] for h in hits],
+        [h[kb.TITLE] for h in hits],
     )
     return hits
 
@@ -198,10 +192,7 @@ def answer_with_context(
             "knowledge base."
         )
 
-    chunks = [
-        f"[{i}] {hit['title']}\n{hit['text']}\nSource: {hit['url']}"
-        for i, hit in enumerate(hits, start=1)
-    ]
+    chunks = [kb.prompt_chunk(hit, i) for i, hit in enumerate(hits, start=1)]
     context = "\n\n".join(chunks)
     prompt = (
         "You are a Hexlet support assistant. Answer ONLY from the connected "
@@ -243,7 +234,5 @@ def answer(message: str) -> dict[str, Any]:
     logger.info("RAG turn finished with %d source(s)", len(hits))
     return {
         "reply": reply,
-        "sources": [
-            {"id": h["id"], "title": h["title"], "url": h["url"]} for h in hits
-        ],
+        "sources": [kb.sources_entry(h) for h in hits],
     }
