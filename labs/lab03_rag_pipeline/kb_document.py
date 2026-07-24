@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Any
 
-import constants
+from lab03_rag_pipeline import constants
 
 # Structured-store / cache field names (writer + reader contract)
 ID = "id"

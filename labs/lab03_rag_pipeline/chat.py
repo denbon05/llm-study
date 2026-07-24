@@ -13,17 +13,14 @@ from google.cloud import discoveryengine_v1 as discoveryengine_v1
 from google.cloud import discoveryengine_v1alpha as discoveryengine
 from google.genai import types
 
-import constants
-import kb_document as kb
+from lab03_rag_pipeline import constants
+from lab03_rag_pipeline import kb_document as kb
+from shared.logging import setup_logging
 
 load_dotenv()
 
+setup_logging()
 logger = logging.getLogger(__name__)
-if not logging.getLogger().handlers:
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(levelname)s %(name)s: %(message)s",
-    )
 
 
 def _require_env(name: str) -> str:

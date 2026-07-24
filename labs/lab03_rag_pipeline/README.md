@@ -1,6 +1,6 @@
-# workflow_pipeline
+# lab03_rag_pipeline
 
-Workflow / n8n pipeline experiments (fixtures + compose stack).
+RAG / Vertex AI Search pipeline experiments (fixtures + compose stack).
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for the RAG flow, auth, and component map.
 
@@ -23,8 +23,8 @@ Needs ADC + `.env` (`GEMINI_API_KEY`, `GCP_*`).
 ### Embed / index
 
 ```bash
-uv run python labs/workflow_pipeline/embedding.py
-uv run python labs/workflow_pipeline/embedding.py --from-cache
+uv run python -m lab03_rag_pipeline.embedding
+uv run python -m lab03_rag_pipeline.embedding --from-cache
 ```
 
 GCS `.md` → Gemini embeddings → import into Vertex AI Search (ADC required).

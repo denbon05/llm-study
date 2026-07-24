@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import embedding
+from lab03_rag_pipeline import embedding
 
 
 def test_index_kb_from_cache_calls_prepare():

@@ -1,4 +1,4 @@
-# workflow_pipeline architecture
+# lab03_rag_pipeline architecture
 
 RAG lab: index Hexlet help articles into Vertex AI Search, then answer questions via a FastAPI endpoint (typically triggered from n8n).
 

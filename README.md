@@ -1,6 +1,7 @@
 # LLM dev playground
 
-Sandbox for LLM experiments and learning. Each experiment lives under `labs/`.
+Sandbox for LLM experiments and learning. Each experiment lives under `labs/`
+as an importable package (`lab01_…`, `shared`, …).
 
 ## Prerequisites
 
@@ -23,8 +24,13 @@ Shared tooling at the repo root (`Makefile`, `compose.yml`, etc.) is optional �
 
 | Lab | Description |
 |-----|-------------|
-| [`gcp_agent_tools`](labs/gcp_agent_tools/) | AI agent scripts and GCP experimental tools |
-| [`help_desk_prep`](labs/help_desk_prep/) | Compare Gemini models as an intent detector |
-| [`workflow_pipeline`](labs/workflow_pipeline/) | Workflow / n8n pipeline experiments |
+| [`lab01_gcp_agent_tools`](labs/lab01_gcp_agent_tools/) | AI agent scripts and GCP experimental tools |
+| [`lab02_intent_model_bakeoff`](labs/lab02_intent_model_bakeoff/) | Compare Gemini models as an intent detector |
+| [`lab03_rag_pipeline`](labs/lab03_rag_pipeline/) | RAG / Vertex AI Search + n8n workflow |
+| [`lab04_intent_detection`](labs/lab04_intent_detection/) | Multi-provider intent detection bakeoff |
 
 Each lab has its own README (and `.env.example` when it needs secrets). Put secrets in a root `.env` or a lab-local `.env`.
+
+Run modules from the repo root, e.g. `uv run python -m lab04_intent_detection.bakeoff`.
+
+Shared helpers: `labs/shared/` (`shared.client`, `shared.logging`).

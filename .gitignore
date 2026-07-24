@@ -3,6 +3,7 @@ __pycache__/
 *.py[oc]
 build/
 dist/
+.pytest_cache/
 wheels/
 *.egg-info
 .ruff_cache

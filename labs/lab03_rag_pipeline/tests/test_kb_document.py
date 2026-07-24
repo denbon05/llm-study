@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import constants
-import kb_document as kb
+from lab03_rag_pipeline import constants
+from lab03_rag_pipeline import kb_document as kb
 
 
 def test_make_doc_and_import_json_round_trip_shape():

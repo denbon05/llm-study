@@ -3,7 +3,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-import chat as chat_service
+from lab03_rag_pipeline import chat as chat_service
 
 app = FastAPI()
 

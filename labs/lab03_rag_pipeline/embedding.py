@@ -4,8 +4,8 @@ Index Hexlet help `.md` from GCS into Vertex AI Search (custom embeddings).
 Env: GCP_PROJECT_ID, GEMINI_API_KEY, GCP_DATA_STORE_ID, GCS_KB_BUCKET
 Auth: Gemini via GEMINI_API_KEY; GCS/Discovery Engine via ADC (`make gc-auth`)
 
-  uv run python labs/workflow_pipeline/embedding.py
-  uv run python labs/workflow_pipeline/embedding.py --from-cache
+  uv run python -m lab03_rag_pipeline.embedding
+  uv run python -m lab03_rag_pipeline.embedding --from-cache
 """
 
 from __future__ import annotations
@@ -29,21 +29,18 @@ from google.cloud import discoveryengine_v1 as discoveryengine
 from google.cloud import storage
 from google.genai import types
 
-import constants
-import kb_document as kb
+from lab03_rag_pipeline import constants
+from lab03_rag_pipeline import kb_document as kb
+from shared.logging import setup_logging
 
+setup_logging()
 logger = logging.getLogger(__name__)
-if not logging.getLogger().handlers:
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(levelname)s %(name)s: %(message)s",
-    )
 
 ADC_HINT = """\
 Need Application Default Credentials (API keys are rejected).
 
   make gc-auth
-  uv run python labs/workflow_pipeline/embedding.py --from-cache
+  uv run python -m lab03_rag_pipeline.embedding --from-cache
 """
 
 IAM_HINT = """\

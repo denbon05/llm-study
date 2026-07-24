@@ -1,7 +1,7 @@
 services:
   workflow-api:
     image: ghcr.io/astral-sh/uv:python3.14-alpine
-    working_dir: /repo/labs/workflow_pipeline
+    working_dir: /repo
     volumes:
       - .:/repo:ro
       - workflow_api_venv:/venv
@@ -21,7 +21,7 @@ services:
       - --frozen
       - --no-dev
       - uvicorn
-      - server:app
+      - lab03_rag_pipeline.server:app
       - --host
       - 0.0.0.0
       - --port

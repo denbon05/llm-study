@@ -1,4 +1,4 @@
-# gcp_agent_tools
+# lab01_gcp_agent_tools
 
 AI agent scripts and GCP experimental tools (Gemini, Discovery Engine, GitHub).
 
@@ -15,6 +15,6 @@ make gc-auth
 ## Scripts
 
 ```bash
-uv run python labs/gcp_agent_tools/get_gh_open_prs.py
-uv run python labs/gcp_agent_tools/llm_dev_study_assistant.py
+uv run python -m lab01_gcp_agent_tools.get_gh_open_prs
+uv run python -m lab01_gcp_agent_tools.llm_dev_study_assistant
 ```

@@ -1,4 +1,4 @@
-"""Shared constants for the workflow_pipeline lab."""
+"""Shared constants for the lab03_rag_pipeline lab."""
 
 from __future__ import annotations
 
