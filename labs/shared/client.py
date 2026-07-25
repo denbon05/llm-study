@@ -7,6 +7,7 @@ Why this exists:
 
 from __future__ import annotations
 
+import json
 import logging
 import time
 from dataclasses import dataclass
@@ -63,7 +64,7 @@ def generate(
         kwargs["response_format"] = schema
 
     logger.info(
-        "LLM call model=%s schema=%s max_tokens=%s",
+        "\nLLM call model=%s schema=%s max_tokens=%s",
         model,
         None if schema is None else schema.__name__,
         max_tokens,
@@ -75,9 +76,9 @@ def generate(
 
     content = response.choices[0].message.content or ""
     if schema is not None:
-        # model_validate_json turns the JSON string into a typed object
-        # (and raises if the model returned invalid / truncated JSON).
-        output: Any = schema.model_validate_json(content)
+        # Split parse vs schema: json.loads → JSONDecodeError (truncation /
+        # garbage); model_validate → ValidationError (wrong types / enums).
+        output: Any = schema.model_validate(json.loads(content))
     else:
         output = content
 

@@ -1,0 +1,242 @@
+{
+  "generated_at": "2026-07-25T13:20:42.174210+00:00",
+  "models": [
+    {
+      "model": "gemini/gemini-3.1-flash-lite",
+      "max_tokens": 200,
+      "business_need_accuracy": 1.0,
+      "schema_valid_rate": 1.0,
+      "avg_latency": 0.7668355240020901,
+      "avg_cost": 0.00023491666666666667,
+      "cases": [
+        {
+          "case_id": "billing_double_charge",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 0.8061154360184446,
+          "cost": 0.00023349999999999998,
+          "token_usage": {
+            "input": 448,
+            "output": 81,
+            "total": 529
+          },
+          "predicted": {
+            "business_need": "billing",
+            "business_need_text": "The user was double-charged for their Team plan subscription and is requesting a refund for the duplicate transaction.",
+            "urgency": "medium",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "howto_board_permissions",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 0.7551540989661589,
+          "cost": 0.00023825,
+          "token_usage": {
+            "input": 449,
+            "output": 84,
+            "total": 533
+          },
+          "predicted": {
+            "business_need": "how_to",
+            "business_need_text": "The user is asking for instructions on how to share a single board with a contractor without granting full workspace access.",
+            "urgency": "low",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "tech_kanban_blank",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 0.7392370370216668,
+          "cost": 0.000233,
+          "token_usage": {
+            "input": 452,
+            "output": 80,
+            "total": 532
+          },
+          "predicted": {
+            "business_need": "technical_issue",
+            "business_need_text": "The kanban board fails to display content after applying a label filter following the latest update.",
+            "urgency": "high",
+            "sentiment": "negative",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "model": "openrouter/openai/gpt-oss-20b:free",
+      "max_tokens": 300,
+      "business_need_accuracy": 1.0,
+      "schema_valid_rate": 1.0,
+      "avg_latency": 8.349080740629384,
+      "avg_cost": 0.0,
+      "cases": [
+        {
+          "case_id": "billing_double_charge",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 8.835933011956513,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 477,
+            "output": 172,
+            "total": 649
+          },
+          "predicted": {
+            "business_need": "billing",
+            "business_need_text": "Customer was charged twice for the Team plan and wants the extra payment reversed.",
+            "urgency": "medium",
+            "sentiment": "negative",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "howto_board_permissions",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 7.744375353911892,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 477,
+            "output": 185,
+            "total": 662
+          },
+          "predicted": {
+            "business_need": "how_to",
+            "business_need_text": "User wants to grant a contractor view-only access to a single board without adding them to the entire workspace.",
+            "urgency": "low",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "tech_kanban_blank",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 8.46693385601975,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 479,
+            "output": 219,
+            "total": 698
+          },
+          "predicted": {
+            "business_need": "technical_issue",
+            "business_need_text": "Kanban board displays blank after applying a label filter, issue began after the latest update.",
+            "urgency": "medium",
+            "sentiment": "negative",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "model": "openrouter/google/gemma-4-26b-a4b-it:free",
+      "max_tokens": 200,
+      "business_need_accuracy": 1.0,
+      "schema_valid_rate": 1.0,
+      "avg_latency": 10.415041360305622,
+      "avg_cost": 0.0,
+      "cases": [
+        {
+          "case_id": "billing_double_charge",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 2.8740216869628057,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 777,
+            "output": 79,
+            "total": 856
+          },
+          "predicted": {
+            "business_need": "billing",
+            "business_need_text": "Customer was charged twice for the Team plan and is requesting a refund for the duplicate charge.",
+            "urgency": "medium",
+            "sentiment": "negative",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "howto_board_permissions",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 15.81535101600457,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 778,
+            "output": 80,
+            "total": 858
+          },
+          "predicted": {
+            "business_need": "how_to",
+            "business_need_text": "User wants to know how to grant restricted, board-specific access to a contractor.",
+            "urgency": "low",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "tech_kanban_blank",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 12.555751377949491,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 781,
+            "output": 79,
+            "total": 860
+          },
+          "predicted": {
+            "business_need": "technical_issue",
+            "business_need_text": "Kanban board fails to load content when applying label filters following a recent update.",
+            "urgency": "high",
+            "sentiment": "negative",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        }
+      ]
+    }
+  ]
+}
