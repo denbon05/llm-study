@@ -5,6 +5,7 @@
     "Bakeoff",
     "bakeoffs",
     "genai",
-    "litellm"
+    "litellm",
+    "WATSONX"
   ]
 }
