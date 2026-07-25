@@ -62,7 +62,7 @@ MAX_429_ATTEMPTS = 2
 
 # Free-tier: run a random subset, but the same subset for every model so the
 # bakeoff comparison stays fair within one run.
-CASES_PER_MODEL = 3
+CASES_PER_MODEL = 5
 
 # ------------------------------------------------------------------------------
 
@@ -161,6 +161,7 @@ def run_bakeoff() -> list[ModelSummary]:
         len(selected),
         [case["id"] for case in selected],
     )
+    # TODO: add answer relevance to the summaries
     summaries: list[ModelSummary] = []
 
     for model in MODELS:
@@ -273,3 +274,10 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Latest
+# Model                                                 need%  schema%  avg lat      avg $  max_tok
+# -------------------------------------------------------------------------------------------------
+# gemini/gemini-3.1-flash-lite                          80.0%   100.0%    0.76s   0.000232      200
+# openrouter/openai/gpt-oss-20b:free                    60.0%    80.0%    6.36s   0.000000      400
+# openrouter/google/gemma-4-26b-a4b-it:free             60.0%   100.0%    7.05s   0.000000      200

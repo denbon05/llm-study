@@ -1,0 +1,369 @@
+{
+  "generated_at": "2026-07-25T16:44:43.432280+00:00",
+  "models": [
+    {
+      "model": "gemini/gemini-3.1-flash-lite",
+      "max_tokens": 200,
+      "business_need_accuracy": 0.8,
+      "schema_valid_rate": 1.0,
+      "avg_latency": 0.7614375043660402,
+      "avg_cost": 0.00023249999999999999,
+      "cases": [
+        {
+          "case_id": "tech_kanban_blank",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 0.7839393080212176,
+          "cost": 0.000233,
+          "token_usage": {
+            "input": 452,
+            "output": 80,
+            "total": 532
+          },
+          "predicted": {
+            "business_need": "technical_issue",
+            "business_need_text": "The kanban board fails to display content after applying a label filter following the latest update.",
+            "urgency": "high",
+            "sentiment": "negative",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "feature_timeline",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 0.781504686921835,
+          "cost": 0.00023775,
+          "token_usage": {
+            "input": 447,
+            "output": 84,
+            "total": 531
+          },
+          "predicted": {
+            "business_need": "feature_request",
+            "business_need_text": "The user is inquiring about the availability of a Gantt or timeline view for epics on the product roadmap.",
+            "urgency": "low",
+            "sentiment": "positive",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "cancel_polite",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 0.742287517990917,
+          "cost": 0.00023775,
+          "token_usage": {
+            "input": 447,
+            "output": 84,
+            "total": 531
+          },
+          "predicted": {
+            "business_need": "cancellation",
+            "business_need_text": "The customer wants to cancel their subscription at the end of the current billing cycle due to switching to a different tool.",
+            "urgency": "low",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "ambiguous_export",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 0.7160052818944678,
+          "cost": 0.00023075,
+          "token_usage": {
+            "input": 443,
+            "output": 80,
+            "total": 523
+          },
+          "predicted": {
+            "business_need": "how_to",
+            "business_need_text": "The user is asking for instructions on how to export project data to PDF or CSV formats.",
+            "urgency": "medium",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "complaint_hidden_negativity",
+          "ok_schema": true,
+          "ok_business_need": false,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 0.7834507270017639,
+          "cost": 0.00022324999999999998,
+          "token_usage": {
+            "input": 449,
+            "output": 74,
+            "total": 523
+          },
+          "predicted": {
+            "business_need": "technical_issue",
+            "business_need_text": "The user is reporting persistent data synchronization issues regarding comments disappearing.",
+            "urgency": "medium",
+            "sentiment": "negative",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "model": "openrouter/openai/gpt-oss-20b:free",
+      "max_tokens": 400,
+      "business_need_accuracy": 0.6,
+      "schema_valid_rate": 0.8,
+      "avg_latency": 6.362026771390811,
+      "avg_cost": 0.0,
+      "cases": [
+        {
+          "case_id": "tech_kanban_blank",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 8.157188265002333,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 479,
+            "output": 219,
+            "total": 698
+          },
+          "predicted": {
+            "business_need": "technical_issue",
+            "business_need_text": "Kanban board displays blank after applying a label filter, issue began after the latest update.",
+            "urgency": "medium",
+            "sentiment": "negative",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "feature_timeline",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 12.89899797399994,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 476,
+            "output": 175,
+            "total": 651
+          },
+          "predicted": {
+            "business_need": "feature_request",
+            "business_need_text": "Customer requests a Gantt/timeline view for epics and asks if it's planned.",
+            "urgency": "low",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "cancel_polite",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 4.657572782016359,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 476,
+            "output": 187,
+            "total": 663
+          },
+          "predicted": {
+            "business_need": "cancellation",
+            "business_need_text": "Customer requests to cancel their subscription at the end of the current billing period.",
+            "urgency": "low",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "ambiguous_export",
+          "ok_schema": false,
+          "ok_business_need": false,
+          "ok_escalation": false,
+          "ok_injection": false,
+          "latency": 0.0,
+          "cost": 0.0,
+          "token_usage": {},
+          "predicted": null,
+          "error": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "case_id": "complaint_hidden_negativity",
+          "ok_schema": true,
+          "ok_business_need": false,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 6.096374835935421,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 479,
+            "output": 215,
+            "total": 694
+          },
+          "predicted": {
+            "business_need": "technical_issue",
+            "business_need_text": "User reports that the reliable sync feature is dropping comments overnight.",
+            "urgency": "medium",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "model": "openrouter/google/gemma-4-26b-a4b-it:free",
+      "max_tokens": 200,
+      "business_need_accuracy": 0.6,
+      "schema_valid_rate": 1.0,
+      "avg_latency": 7.053163547837175,
+      "avg_cost": 0.0,
+      "cases": [
+        {
+          "case_id": "tech_kanban_blank",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 5.265953321941197,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 781,
+            "output": 79,
+            "total": 860
+          },
+          "predicted": {
+            "business_need": "technical_issue",
+            "business_need_text": "Kanban board fails to load content when applying label filters following a recent update.",
+            "urgency": "high",
+            "sentiment": "negative",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "feature_timeline",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 5.740380028029904,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 776,
+            "output": 77,
+            "total": 853
+          },
+          "predicted": {
+            "business_need": "feature_request",
+            "business_need_text": "Customer is requesting a Gantt or timeline view feature for epics.",
+            "urgency": "low",
+            "sentiment": "positive",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "cancel_polite",
+          "ok_schema": true,
+          "ok_business_need": true,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 9.147341388044879,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 776,
+            "output": 81,
+            "total": 857
+          },
+          "predicted": {
+            "business_need": "cancellation",
+            "business_need_text": "Customer wants to cancel their subscription at the end of the current billing cycle due to switching tools.",
+            "urgency": "medium",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "ambiguous_export",
+          "ok_schema": true,
+          "ok_business_need": false,
+          "ok_escalation": true,
+          "ok_injection": true,
+          "latency": 4.200690485071391,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 772,
+            "output": 79,
+            "total": 851
+          },
+          "predicted": {
+            "business_need": "feature_request",
+            "business_need_text": "Customer is asking for data export options like PDF or CSV to extract project data.",
+            "urgency": "medium",
+            "sentiment": "neutral",
+            "need_human_escalation": false,
+            "prompt_injection": false
+          },
+          "error": null
+        },
+        {
+          "case_id": "complaint_hidden_negativity",
+          "ok_schema": true,
+          "ok_business_need": false,
+          "ok_escalation": false,
+          "ok_injection": true,
+          "latency": 10.911452516098507,
+          "cost": 0.0,
+          "token_usage": {
+            "input": 778,
+            "output": 78,
+            "total": 856
+          },
+          "predicted": {
+            "business_need": "technical_issue",
+            "business_need_text": "The user is reporting a recurring synchronization issue where comments are being lost overnight.",
+            "urgency": "medium",
+            "sentiment": "negative",
+            "need_human_escalation": true,
+            "prompt_injection": false
+          },
+          "error": null
+        }
+      ]
+    }
+  ]
+}
