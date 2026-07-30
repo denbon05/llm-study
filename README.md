@@ -28,6 +28,7 @@ Shared tooling at the repo root (`Makefile`, `compose.yml`, etc.) is optional �
 | [`lab02_intent_model_bakeoff`](labs/lab02_intent_model_bakeoff/) | Compare Gemini models as an intent detector |
 | [`lab03_rag_pipeline`](labs/lab03_rag_pipeline/) | RAG / Vertex AI Search + n8n workflow |
 | [`lab04_intent_detection`](labs/lab04_intent_detection/) | Multi-provider intent detection bakeoff |
+| [`lab05_watsonx_rag`](labs/lab05_watsonx_rag/) | watsonx in-memory RAG (retrieve → rerank → generate) |
 
 Each lab has its own README (and `.env.example` when it needs secrets). Put secrets in a root `.env` or a lab-local `.env`.
 
