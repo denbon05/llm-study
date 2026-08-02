@@ -29,6 +29,7 @@ Shared tooling at the repo root (`Makefile`, `compose.yml`, etc.) is optional �
 | [`lab03_rag_pipeline`](labs/lab03_rag_pipeline/) | RAG / Vertex AI Search + n8n workflow |
 | [`lab04_intent_detection`](labs/lab04_intent_detection/) | Multi-provider intent detection bakeoff |
 | [`lab05_watsonx_rag`](labs/lab05_watsonx_rag/) | watsonx in-memory RAG (retrieve → rerank → generate) |
+| [`lab06_raw_rag`](labs/lab06_raw_rag/) | DIY raw RAG (chunk → embed → local cosine search) |
 
 Each lab has its own README (and `.env.example` when it needs secrets). Put secrets in a root `.env` or a lab-local `.env`.
 

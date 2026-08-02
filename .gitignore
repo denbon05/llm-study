@@ -21,3 +21,6 @@ wheels/
 
 # Local embedding cache (vectors)
 *_cache.jsonl
+
+# lab06 raw RAG build artifacts
+labs/lab06_raw_rag/data/
